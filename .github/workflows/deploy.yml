@@ -4,6 +4,12 @@ on:
   # Se dispara en cada push a `main`.
   push:
     branches: [main]
+  # Rebuild diario a las 6:00 (hora de Argentina) para que el contenido que
+  # depende de la fecha, como /api/upcoming-events.json, no quede desactualizado
+  # aunque no haya pushes. Solo corre desde la rama por defecto (`main`).
+  schedule:
+    - cron: '0 6 * * *'
+      timezone: 'America/Argentina/Buenos_Aires'
   # Permite ejecutarlo manualmente desde la pestaña "Actions".
   workflow_dispatch:
 
