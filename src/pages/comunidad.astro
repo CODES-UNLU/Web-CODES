@@ -8,6 +8,7 @@ import GoogleFormEmbed from '../features/comunidad/components/GoogleFormEmbed.as
 import {
   communityChannels,
   codeOfConductRules,
+  codesWiki,
 } from '../features/comunidad/data/channelsData';
 
 const breadcrumbs = [{ label: 'Comunidad', href: '/comunidad' }];
@@ -79,6 +80,38 @@ const breadcrumbs = [{ label: 'Comunidad', href: '/comunidad' }];
           ))
         }
       </div>
+    </section>
+
+    <!-- WIKI DE CODES: solo derivamos, no replicamos su contenido -->
+    <section
+      id="wiki-codes"
+      class="scroll-mt-24 rounded-xl border border-[var(--brand-200)] dark:border-[var(--brand-800)] bg-[var(--brand-50)] dark:bg-[var(--brand-950)] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8"
+      aria-labelledby="wiki-codes-title"
+    >
+      <div class="flex-1 min-w-0 space-y-2">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 text-[var(--brand-600)] dark:text-[var(--brand-400)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <h2 id="wiki-codes-title" class="text-lg sm:text-xl font-bold text-[var(--color-text-heading)] m-0">
+            {codesWiki.title}
+          </h2>
+        </div>
+        <p class="text-sm text-[var(--color-text-main)] leading-relaxed m-0 max-w-[60ch]">
+          {codesWiki.description}
+        </p>
+      </div>
+      <Button
+        href={codesWiki.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="primary"
+        size="md"
+        class="shrink-0 self-start sm:self-center"
+      >
+        <span>Ir a la wiki</span>
+        <span aria-hidden="true">↗</span>
+      </Button>
     </section>
 
     <!-- INGRESO Y MESITA PRESENCIAL -->
