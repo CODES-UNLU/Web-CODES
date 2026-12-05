@@ -17,7 +17,9 @@ const {
 // Pasamos el índice serializado con las rutas ya resueltas con base
 const indexedData = searchIndex.map((item) => ({
   ...item,
-  resolvedUrl: withBase(item.url),
+  // Los enlaces externos (por ejemplo, la wiki) se respetan tal cual.
+  resolvedUrl: /^https?:\/\//.test(item.url) ? item.url : withBase(item.url),
+  external: /^https?:\/\//.test(item.url),
 }));
 
 const inputId = `${idPrefix}-input`;
@@ -281,6 +283,10 @@ const listId = `${idPrefix}-list`;
 
           const link = document.createElement('a');
           link.href = item.resolvedUrl;
+          if (item.external) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
           link.tabIndex = -1;
           link.className = 'pressable flex flex-col gap-0.5 p-3 rounded-lg no-underline hover:bg-[var(--color-surface-hover)] transition text-left';
 
@@ -289,7 +295,7 @@ const listId = `${idPrefix}-list`;
 
           const titleSpan = document.createElement('span');
           titleSpan.className = 'text-sm font-semibold text-[var(--color-text-heading)]';
-          titleSpan.textContent = item.title;
+          titleSpan.textContent = item.external ? `${item.title} ↗` : item.title;
 
           const catSpan = document.createElement('span');
           catSpan.className = 'text-xs font-medium text-[var(--brand-700)] dark:text-[var(--brand-300)] bg-[var(--brand-50)] dark:bg-[var(--brand-950)] px-2 py-0.5 rounded border border-[var(--brand-200)] dark:border-[var(--brand-800)] shrink-0';
@@ -354,7 +360,11 @@ const listId = `${idPrefix}-list`;
         if (targetLink) {
           e.preventDefault();
           closePanel();
-          window.location.href = targetLink.href;
+          if (targetLink.target === '_blank') {
+            window.open(targetLink.href, '_blank', 'noopener');
+          } else {
+            window.location.href = targetLink.href;
+          }
         }
       }
     });

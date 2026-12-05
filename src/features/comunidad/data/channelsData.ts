@@ -34,6 +34,19 @@ export const communityChannels: CommunityChannel[] = [
   }
 ];
 
+export const CODES_WIKI_URL = 'https://wiki.codesunlu.com.ar/';
+
+/**
+ * La wiki es el archivo amplio que mantiene CODES. Esta web es una guía breve:
+ * no replicamos su contenido, solo derivamos a ella.
+ */
+export const codesWiki = {
+  url: CODES_WIKI_URL,
+  title: 'Wiki de CODES',
+  description:
+    'Esta web te da lo justo para orientarte. Si querés profundizar, la wiki es el archivo que armamos entre estudiantes, con mucha más información sobre la UNLu, la carrera e informática en general.',
+};
+
 export const codeOfConductRules = [
   'Solidaridad y respeto mutuo: La comunidad está conformada por estudiantes y docentes con distintos niveles de conocimiento. Las preguntas sobre temas iniciales son siempre bienvenidas.',
   'Prohibido el spam comercial: No se permite la difusión de servicios pagos de resolución de parciales, venta de apuntes ni publicidad sin autorización.',

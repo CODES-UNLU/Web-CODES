@@ -8,7 +8,7 @@ import {
 import { calendarEvents, CALENDAR_YEAR } from '../features/calendario/data/calendarEvents';
 import { toolCategories, toolsData } from '../features/herramientas/data/toolsData';
 import { activitiesData } from '../features/actividades/data/activitiesData';
-import { communityChannels } from '../features/comunidad/data/channelsData';
+import { communityChannels, CODES_WIKI_URL } from '../features/comunidad/data/channelsData';
 
 export interface SearchItem {
   id: string;
@@ -153,6 +153,34 @@ const overviewItems: SearchItem[] = [
       'correo',
       'becas',
       'avisos',
+    ],
+  },
+  {
+    id: 'comunidad-wiki',
+    title: 'Wiki de CODES',
+    category: 'Comunidad',
+    description:
+      'Abre la wiki de CODES (sitio externo): el archivo amplio que armamos entre estudiantes, para cuando quieras profundizar más allá de esta guía.',
+    url: CODES_WIKI_URL,
+    keywords: [
+      'wiki',
+      'wiki codes',
+      'wiki.codesunlu.com.ar',
+      'documentacion',
+      'base de conocimiento',
+      'archivo',
+      'recursos',
+      'mas informacion',
+      'github student pack',
+      'e-libro',
+      'rediunlu',
+      'bibliotecas',
+      'empleo',
+      'pasantias',
+      'deportes',
+      'accesibilidad',
+      'lenguajes de programacion',
+      'geany',
     ],
   },
   {
