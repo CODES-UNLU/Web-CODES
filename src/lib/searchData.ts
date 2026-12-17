@@ -46,7 +46,16 @@ const extraKeywordsById: Record<string, string[]> = {
   'tramite-boleto': ['boleto', 'sube', 'transporte', 'colectivo', 'tren', 'descuento', 'beca', 'becas', 'bienestar'],
   'tramite-regularidad': ['regularidad', 'readmision', 'mesa de entradas', 'nota', 'legajo'],
   'tramite-constancia': ['constancia', 'certificado', 'alumno regular', 'qr', 'saweb', 'g3w3'],
-  'gestion-contracursadas': ['contracursadas', 'comisiones', 'horarios', 'contraturno', 'trabajo'],
+  'gestion-contracursadas': [
+    'contracursada',
+    'contracursadas',
+    'cuatrimestre opuesto',
+    'recursar',
+    'adelantar',
+    'correlativas',
+    'comisiones',
+    'plan de estudios',
+  ],
 };
 
 const overviewItems: SearchItem[] = [

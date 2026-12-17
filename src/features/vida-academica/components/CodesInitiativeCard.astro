@@ -1,6 +1,7 @@
 ---
 import type { CodesInitiative } from '../data/academicData';
 import Badge from '../../../components/ui/Badge.astro';
+import Button from '../../../components/ui/Button.astro';
 
 interface Props {
   initiative: CodesInitiative;
@@ -21,6 +22,42 @@ const { initiative } = Astro.props;
     {initiative.description}
   </p>
 
+  {
+    initiative.concept && (
+      <div class="mb-5 rounded-lg bg-[var(--color-bg-subtle)] border border-[var(--color-border-subtle)] p-4 sm:p-5 space-y-3">
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-[var(--color-text-heading)] m-0">
+            {initiative.concept.heading}
+          </h4>
+          <p class="text-sm text-[var(--color-text-main)] leading-relaxed m-0">
+            {initiative.concept.intro}
+          </p>
+          {initiative.concept.example && (
+            <p class="text-sm text-[var(--color-text-muted)] leading-relaxed m-0">
+              {initiative.concept.example}
+            </p>
+          )}
+        </div>
+
+        <div class="pt-3 border-t border-[var(--color-border-subtle)]">
+          <h5 class="text-xs font-bold text-[var(--brand-800)] dark:text-[var(--brand-200)] mb-2">
+            {initiative.concept.featuresHeading ?? 'Características principales'}
+          </h5>
+          <ul class="space-y-2 list-disc pl-4 text-sm text-[var(--color-text-main)] leading-relaxed">
+            {initiative.concept.features.map((feat) => (
+              <li>
+                <strong class="font-semibold text-[var(--color-text-heading)]">
+                  {feat.title}
+                </strong>{' '}
+                {feat.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )
+  }
+
   <div class="pt-4 mb-4 border-t border-[var(--color-border-subtle)]">
     <h4 class="font-bold text-xs text-[var(--brand-800)] dark:text-[var(--brand-200)] mb-2">
       Objetivos de la gestión
@@ -31,6 +68,27 @@ const { initiative } = Astro.props;
       ))}
     </ul>
   </div>
+
+  {
+    initiative.externalFormUrl && (
+      <div class="pt-4 mb-4 border-t border-[var(--color-border-subtle)] flex flex-wrap items-center justify-between gap-3">
+        {initiative.externalFormNote && (
+          <p class="text-sm text-[var(--color-text-muted)] m-0">
+            {initiative.externalFormNote}
+          </p>
+        )}
+        <Button
+          href={initiative.externalFormUrl}
+          target="_blank"
+          variant="primary"
+          size="md"
+        >
+          <span>{initiative.externalFormLabel ?? 'Acceder al formulario'}</span>
+          <span aria-hidden="true">↗</span>
+        </Button>
+      </div>
+    )
+  }
 
   <footer class="pt-3 border-t border-[var(--color-border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-muted)]">
     <div>

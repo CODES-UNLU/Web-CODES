@@ -19,16 +19,30 @@ export interface UniversityProcedure {
   verifiedLinkLabel?: string;
 }
 
+export interface CodesInitiativeConcept {
+  heading: string;
+  intro: string;
+  example?: string;
+  featuresHeading?: string;
+  features: {
+    title: string;
+    detail: string;
+  }[];
+}
+
 export interface CodesInitiative {
   id: string;
   title: string;
-  status: 'Abierta' | 'En evaluación' | 'Próximamente' | 'Cerrada';
+  status: 'En curso' | 'Abierta' | 'En evaluación' | 'Próximamente' | 'Cerrada';
   statusVariant: 'success' | 'warning' | 'info' | 'neutral';
   period: string;
   description: string;
+  concept?: CodesInitiativeConcept;
   objectives: string[];
   responsibleContact: string;
   externalFormUrl?: string; // Solo si está verificado
+  externalFormLabel?: string;
+  externalFormNote?: string;
 }
 
 // 1. Orientación Académica
@@ -143,15 +157,50 @@ export const codesInitiatives: CodesInitiative[] = [
   {
     id: 'gestion-contracursadas',
     title: 'Relevamiento y Petición de Contracursadas',
-    status: 'En evaluación',
-    statusVariant: 'warning',
-    period: 'Previo al inicio de cada cuatrimestre',
-    description: 'Gestión gremial impulsada por el Centro de Estudiantes ante la Dirección de la Licenciatura en Sistemas y el Departamento de Ciencias Básicas para solicitar la apertura de comisiones de cursada en turnos opuestos (mañana/noche), especialmente para estudiantes que trabajan.',
+    status: 'En curso',
+    statusVariant: 'success',
+    period: 'Actualmente en curso (previo al inicio de cada cuatrimestre)',
+    description:
+      'Gestión impulsada por el Centro de Estudiantes ante la Dirección de la Licenciatura en Sistemas y el Departamento de Ciencias Básicas para solicitar la apertura extraordinaria de materias en el cuatrimestre opuesto al previsto en el plan de estudios oficial.',
+    concept: {
+      heading: '¿Qué es una contracursada?',
+      intro:
+        'En la Universidad Nacional de Luján (UNLu), una contracursada es la apertura extraordinaria de una materia en el cuatrimestre opuesto al que le corresponde según el plan de estudios oficial.',
+      example:
+        'Por ejemplo, si una asignatura figura en el plan para el 1.º cuatrimestre pero se dicta en el 2.º, esa comisión funciona como contracursada.',
+      featuresHeading: 'Características principales',
+      features: [
+        {
+          title: 'Misma exigencia y programa.',
+          detail:
+            'Por reglamento, tiene exactamente los mismos contenidos, carga horaria y criterios de evaluación que una cursada regular.',
+        },
+        {
+          title: 'Menor oferta horaria.',
+          detail:
+            'A diferencia de la cursada normal, suele abrirse en una sola comisión o turno con cupos más acotados.',
+        },
+        {
+          title: 'Sujeta a aprobación.',
+          detail:
+            'No todas las materias la tienen de forma fija. Muchas veces dependen de que los estudiantes o centros de estudiantes presenten un pedido formal y de que el departamento académico cuente con disponibilidad de aulas y docentes.',
+        },
+        {
+          title: 'Beneficio académico.',
+          detail:
+            'Permite recursar o adelantar una materia sin tener que esperar un año calendario completo, evitando atrasos con las correlativas.',
+        },
+      ],
+    },
     objectives: [
-      'Relevar la cantidad real de estudiantes que necesitan cursar materias clave a contraturno.',
-      'Elaborar el informe cuantitativo y presentarlo formalmente ante la Comisión de Carrera.',
-      'Hacer seguimiento institucional de las respuestas departamentales e informar a los inscriptos.'
+      'Relevar la demanda real de estudiantes que necesitan recursar o adelantar materias en el cuatrimestre opuesto al del plan de estudios.',
+      'Elaborar el informe cuantitativo y presentarlo formalmente ante la Comisión de Carrera y el departamento académico.',
+      'Hacer seguimiento institucional de las respuestas sobre disponibilidad de aulas y docentes e informar a los inscriptos.',
     ],
-    responsibleContact: 'Comisión de Asuntos Académicos CODES'
-  }
+    responsibleContact: 'Comisión de Asuntos Académicos CODES',
+    externalFormUrl: 'https://link.codesunlu.com.ar/',
+    externalFormLabel: 'Abrir formulario en link.codesunlu.com.ar',
+    externalFormNote:
+      'El enlace al formulario para pedir contracursadas está disponible en el portal de enlaces de CODES.',
+  },
 ];
