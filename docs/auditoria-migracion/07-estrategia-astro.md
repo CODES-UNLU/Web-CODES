@@ -117,4 +117,4 @@ El nuevo repositorio `Web-CODES` ya cuenta con configuraciÃ³n base para GitHub
     }
   });
   ```
-- **Pipeline de GitHub Actions**: CompilaciÃ³n estÃ¡tica (`pnpm build`) y despliegue automÃ¡tico a GitHub Pages en cada push a la rama principal. Cero costo de hosting y mÃ¡xima disponibilidad (99.99%).
+- **Pipeline de GitHub Actions**: CompilaciÃ³n estÃ¡tica (`bun run build`) y despliegue automÃ¡tico a GitHub Pages en cada push a la rama principal. Cero costo de hosting y mÃ¡xima disponibilidad (99.99%).

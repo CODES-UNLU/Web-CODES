@@ -32,7 +32,7 @@ jobs:
       - name: Checkout del repositorio
         uses: actions/checkout@v7
 
-      # Detecta pnpm automáticamente por `pnpm-lock.yaml`, instala
+      # Detecta Bun automáticamente por `bun.lock`, instala
       # dependencias, corre el build y sube el artefacto de Pages.
       - name: Instalar dependencias, build y subir artefacto
         uses: withastro/action@v6

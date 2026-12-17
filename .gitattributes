@@ -74,7 +74,8 @@
 
 # --- Lockfiles ----------------------------------------------------------------
 # Sin diff de texto (evita ruido y falsos conflictos) y marcados como generados.
-pnpm-lock.yaml      -diff linguist-generated=true
+bun.lock            -diff linguist-generated=true
+bun.lockb           binary
 package-lock.json   -diff linguist-generated=true
 yarn.lock           -diff linguist-generated=true
 

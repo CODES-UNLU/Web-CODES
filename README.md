@@ -10,21 +10,21 @@ Universidad Nacional de Luján), construido con [Astro](https://astro.build).
 
 ## Requisitos
 
-- Node.js `>= 22.12.0`
-- [pnpm](https://pnpm.io) (único gestor de paquetes permitido)
+- Node.js `>= 22.23.4`
+- [Bun](https://bun.com) (único gestor de paquetes permitido)
 
 ## Comandos
 
-| Comando            | Acción                                              |
-| :----------------- | :-------------------------------------------------- |
-| `pnpm install`     | Instala las dependencias                            |
-| `pnpm dev`         | Levanta el servidor de desarrollo en `localhost:4321` |
-| `pnpm build`       | Genera el sitio de producción en `./dist/`          |
-| `pnpm preview`     | Previsualiza el build localmente                    |
-| `pnpm astro ...`   | Ejecuta comandos de la CLI de Astro                 |
+| Comando             | Acción                                                |
+| :------------------ | :---------------------------------------------------- |
+| `bun install`       | Instala las dependencias                              |
+| `bun run dev`       | Levanta el servidor de desarrollo en `localhost:4321` |
+| `bun run build`     | Genera el sitio de producción en `./dist/`            |
+| `bun run preview`   | Previsualiza el build localmente                      |
+| `bun run astro ...` | Ejecuta comandos de la CLI de Astro                   |
 
-> El dev server se puede levantar en segundo plano con `pnpm dev --background`
-> y administrar con `pnpm dev stop`, `pnpm dev status` y `pnpm dev logs`.
+> El dev server se puede levantar en segundo plano con `bun run dev --background`
+> y administrar con `bun run dev stop`, `bun run dev status` y `bun run dev logs`.
 
 ## Estructura
 
@@ -67,7 +67,7 @@ deploy por GitHub Actions el archivo `CNAME` se ignora):
 
 ## Convenciones
 
-- **Solo pnpm** para instalar dependencias y correr scripts.
+- **Solo Bun** para instalar dependencias y correr scripts.
 - **Conventional Commits en español** (ej.: `feat(nav): agrega menú responsive`).
 - Los finales de línea se normalizan a **LF** vía `.gitattributes` /
   `.editorconfig`; los editores ya incluyen la configuración recomendada en

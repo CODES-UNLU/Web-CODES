@@ -1,15 +1,17 @@
 # Reglas del proyecto (obligatorias para agentes de IA)
 
-## Gestor de paquetes: solo `pnpm`
+## Gestor de paquetes: solo `bun`
 
-- Usá **únicamente `pnpm`**. Está **prohibido** `npm`, `yarn` y `bun`, ni
+- Usá **únicamente `bun`**. Está **prohibido** `npm`, `yarn` y `pnpm`, ni
   siquiera para un comando puntual.
-- El único lockfile válido es `pnpm-lock.yaml`. No generes ni commitees
-  `package-lock.json` ni `yarn.lock`.
-- Agregá dependencias con `pnpm add <paquete>` / `pnpm add -D <paquete>`. Nunca
-  edites versiones a mano en `package.json` sin correr `pnpm install` para
+- El único lockfile válido es `bun.lock`. No generes ni commitees
+  `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` ni `bun.lockb`.
+- Agregá dependencias con `bun add <paquete>` / `bun add -d <paquete>`. Nunca
+  edites versiones a mano en `package.json` sin correr `bun install` para
   actualizar el lockfile.
-- Ejecutá scripts con `pnpm run <script>` (por ejemplo `pnpm run build`).
+- Ejecutá scripts con `bun run <script>` (por ejemplo `bun run build`; no uses
+  `bun build`, que invoca el bundler integrado de Bun en lugar del script de
+  `package.json`).
 
 ## Commits: Conventional Commits en español
 
@@ -102,11 +104,11 @@
 When starting the dev server, use background mode:
 
 ```
-pnpm dev --background
+bun run dev --background
 ```
 
-Manage the background server with `pnpm dev stop`, `pnpm dev status`, and
-`pnpm dev logs`.
+Manage the background server with `bun run dev stop`, `bun run dev status`, and
+`bun run dev logs`.
 
 ## Documentation
 

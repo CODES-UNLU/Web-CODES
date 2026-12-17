@@ -36,16 +36,16 @@
   "astro.contentIntellisense.enabled": true,
   "astro.updateImportsOnFileMove.enabled": true,
 
-  // --- Gestor de paquetes: solo pnpm ---
-  "npm.packageManager": "pnpm",
-  "npm.scriptRunner": "pnpm",
+  // --- Gestor de paquetes: solo bun ---
+  "npm.packageManager": "bun",
+  "npm.scriptRunner": "bun",
 
   // --- Búsquedas y ruido visual ---
   "search.exclude": {
     "**/node_modules": true,
     "**/dist": true,
     "**/.astro": true,
-    "pnpm-lock.yaml": true
+    "bun.lock": true
   },
   "files.watcherExclude": {
     "**/node_modules/**": true,

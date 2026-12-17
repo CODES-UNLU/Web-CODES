@@ -187,33 +187,33 @@ En cumplimiento de las decisiones de auditoría y directivas de CODES:
 
 ## 6. Comandos de Ejecución y Build
 
-> **Regla obligatoria del repositorio:** Usar únicamente `pnpm`. No usar `npm`, `yarn` ni `bun`.
+> **Regla obligatoria del repositorio:** Usar únicamente `bun`. No usar `npm`, `yarn` ni `pnpm`.
 
 ### Instalación de dependencias
 ```bash
-pnpm install
+bun install
 ```
 
 ### Servidor de desarrollo
 ```bash
-pnpm dev
+bun run dev
 ```
 *Disponible en `http://localhost:4321/`.*
 
 Para ejecutarlo en segundo plano:
 ```bash
-pnpm dev --background
+bun run dev --background
 ```
 
 ### Build de producción estático
 ```bash
-pnpm run build
+bun run build
 ```
 *Genera los archivos finales en `./dist/` listos para ser desplegados en GitHub Pages.*
 
 ### Previsualización local del build
 ```bash
-pnpm preview
+bun run preview
 ```
 
 ---
