@@ -19,6 +19,19 @@ export const youtubeChannelUrl = 'https://www.youtube.com/@codes_unlu';
 // Charlas grabadas del canal, de la más reciente a la más antigua
 export const activitiesData: ActivityItem[] = [
   {
+    id: 'charla-sistemas-rectorado',
+    title: 'De Sistemas al Rectorado',
+    type: 'Charla',
+    status: 'Grabación disponible',
+    platform: 'YouTube',
+    dateDisplay: 'Diciembre 2026',
+    speaker: 'Lic. Walter Panessi',
+    description: 'El recorrido del rector de la UNLu, de estudiante de Sistemas a conducir la universidad: los desafíos de la gestión pública, el puente con la industria del software y el futuro de la carrera.',
+    externalUrl: 'https://www.youtube.com/watch?v=ZcyP37tUEtA',
+    youtubeId: 'ZcyP37tUEtA',
+    videoDuration: '1:42:45'
+  },
+  {
     id: 'charla-investigacion-computacion',
     title: 'La investigación en computación: primeros pasos, industria e IA',
     type: 'Charla',
