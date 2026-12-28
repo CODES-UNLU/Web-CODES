@@ -8,7 +8,7 @@ import {
 import { calendarEvents, CALENDAR_YEAR } from '../features/calendario/data/calendarEvents';
 import { toolCategories, toolsData } from '../features/herramientas/data/toolsData';
 import { activitiesData } from '../features/actividades/data/activitiesData';
-import { communityChannels, CODES_WIKI_URL } from '../features/comunidad/data/channelsData';
+import { communityChannels, CODES_WIKI_URL, CODES_APUNTES_URL } from '../features/comunidad/data/channelsData';
 
 export interface SearchItem {
   id: string;
@@ -163,6 +163,15 @@ const overviewItems: SearchItem[] = [
       'becas',
       'avisos',
     ],
+  },
+  {
+    id: 'comunidad-apuntes',
+    title: 'Apuntes, parciales y finales',
+    category: 'Comunidad',
+    description:
+      'Abre Apuntes de CODES (sitio externo): material que comparten los estudiantes, ordenado por carrera y materia.',
+    url: CODES_APUNTES_URL,
+    keywords: ['apuntes', 'apunte', 'parciales', 'finales', 'resumenes', 'material de estudio', 'examenes', 'apuntes.codesunlu.com.ar'],
   },
   {
     id: 'comunidad-wiki',

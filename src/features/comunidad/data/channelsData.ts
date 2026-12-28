@@ -36,6 +36,9 @@ export const communityChannels: CommunityChannel[] = [
 
 export const CODES_WIKI_URL = 'https://wiki.codesunlu.com.ar/';
 
+/** Apuntes, parciales y finales compartidos por estudiantes (sitio aparte, hecho por CODES) */
+export const CODES_APUNTES_URL = 'https://apuntes.codesunlu.com.ar/';
+
 /**
  * La wiki es el archivo amplio que mantiene CODES. Esta web es una guía breve:
  * no replicamos su contenido, solo derivamos a ella.
