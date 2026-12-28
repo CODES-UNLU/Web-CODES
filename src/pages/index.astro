@@ -7,6 +7,7 @@ import Callout from '../components/ui/Callout.astro';
 import { withBase } from '../lib/paths';
 import ActivityCard from '../features/actividades/components/ActivityCard.astro';
 import { activitiesData } from '../features/actividades/data/activitiesData';
+import { CODES_APUNTES_URL } from '../features/comunidad/data/channelsData';
 import { calendarEvents, CALENDAR_YEAR } from '../features/calendario/data/calendarEvents';
 
 const recentActivities = activitiesData.slice(0, 2);
@@ -19,7 +20,22 @@ const nextCalendarEvent =
 const isCurrentEvent =
   nextCalendarEvent.startDate <= todayIso && todayIso <= nextCalendarEvent.endDate;
 
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const linkProps = (href: string) =>
+  isExternal(href)
+    ? { href, target: '_blank', rel: 'noopener noreferrer' }
+    : { href: withBase(href) };
+
 const sectionsDirectory = [
+  {
+    title: 'Apuntes',
+    href: CODES_APUNTES_URL,
+    description:
+      'Apuntes, parciales y finales que comparten los estudiantes, ordenados por carrera y materia, en un sitio aparte hecho por CODES.',
+    shortcuts: [
+      { label: 'apuntes.codesunlu.com.ar', href: CODES_APUNTES_URL },
+    ],
+  },
   {
     title: 'Ingresantes',
     href: '/ingresantes',
@@ -183,11 +199,11 @@ const sectionsDirectory = [
             <div class="space-y-2">
               <h3 class="text-lg font-bold text-[var(--color-text-heading)] m-0">
                 <a
-                  href={withBase(section.href)}
+                  {...linkProps(section.href)}
                   class="no-underline text-[var(--color-text-heading)] hover:text-[var(--color-interactive)] inline-flex items-center gap-1.5"
                 >
                   <span>{section.title}</span>
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true">{isExternal(section.href) ? '↗' : '→'}</span>
                 </a>
               </h3>
               <p class="text-sm text-[var(--color-text-muted)] leading-relaxed m-0">
@@ -198,7 +214,7 @@ const sectionsDirectory = [
             <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm">
               {section.shortcuts.map((sc) => (
                 <a
-                  href={withBase(sc.href)}
+                  {...linkProps(sc.href)}
                   class="font-semibold text-[var(--color-interactive)] hover:underline py-1"
                 >
                   {sc.label}
