@@ -103,12 +103,12 @@ const overviewItems: SearchItem[] = [
     title: `Calendario Académico ${CALENDAR_YEAR}`,
     category: 'Calendario',
     description:
-      'Cronograma 2026 de inscripciones a materias, mesas de exámenes finales, inicio de cuatrimestres y receso de invierno en la UNLu.',
+      'Cronograma 2027 de inscripciones a materias, mesas de exámenes finales, inicio de cuatrimestres y receso de invierno en la UNLu.',
     url: '/calendario',
     keywords: [
       'calendario',
       'fechas',
-      '2026',
+      '2027',
       'inscripciones',
       'finales',
       'receso',
