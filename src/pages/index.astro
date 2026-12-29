@@ -296,7 +296,7 @@ const sectionsDirectory = [
     const event = sortedEvents.find((e) => e.endDate >= todayIso) || sortedEvents[sortedEvents.length - 1];
     const inProgress = event.startDate <= todayIso && todayIso <= event.endDate;
 
-    statusEl.textContent = inProgress ? 'En curso · 2026' : 'Próxima fecha · 2026';
+    statusEl.textContent = inProgress ? 'En curso · 2027' : 'Próxima fecha · 2027';
     dateEl.textContent = event.dateDisplay;
     titleEl.textContent = event.title;
   })();
